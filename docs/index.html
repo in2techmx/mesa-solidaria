@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa Solidaria — Comidas a Precio Solidario</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Mesa Solidaria</h1>
+        <p class="subtitle">Restaurantes ofrecen comidas a menor precio; tú las pagas para quien más lo necesita.</p>
+      </div>
+      <span id="payment-badge" class="badge">Modo: Cargando...</span>
+    </div>
+  </header>
+
+  <nav class="tabs container" aria-label="Secciones principales">
+    <button class="tab active" data-tab="explore">Explorar y Donar</button>
+    <button class="tab" data-tab="publish">Soy Restaurante (Publicar)</button>
+    <button class="tab" data-tab="redeem">Canjear Folio / QR</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-explore" class="panel active">
+      <div class="panel-header">
+        <h2>Comidas disponibles para donar</h2>
+        <button id="btn-refresh" class="btn btn-secondary">Actualizar</button>
+      </div>
+      <div id="meals-grid" class="grid"></div>
+    </section>
+
+    <section id="tab-publish" class="panel">
+      <h2>Publicar comida solidaria</h2>
+      <p class="muted">El precio solidario debe ser estrictamente menor al precio de lista.</p>
+      <form id="publish-form" class="card form-grid">
+        <label>
+          Nombre del restaurante / comercio
+          <input type="text" name="restaurant_name" required placeholder="Ej. Cocina Doña Mary" />
+        </label>
+        <label>
+          Nombre del platillo o paquete
+          <input type="text" name="title" required placeholder="Ej. Menú del día completo" />
+        </label>
+        <label class="full">
+          Descripción
+          <textarea name="description" rows="2" required placeholder="Sopa, plato fuerte, agua fresca y tortillas"></textarea>
+        </label>
+        <label>
+          Precio de lista (MXN)
+          <input type="number" name="list_price" step="0.01" min="1" required placeholder="120.00" />
+        </label>
+        <label>
+          Precio solidario (MXN)
+          <input type="number" name="solidarity_price" step="0.01" min="1" required placeholder="55.00" />
+        </label>
+        <label>
+          Porciones disponibles
+          <input type="number" name="quantity_available" min="1" required value="10" />
+        </label>
+        <label>
+          Horario de entrega
+          <input type="text" name="pickup_schedule" required placeholder="13:00 a 17:00 hrs" />
+        </label>
+        <label class="full">
+          Dirección de recogida
+          <input type="text" name="pickup_address" required placeholder="Av. Reforma 123, Col. Centro" />
+        </label>
+        <div class="full">
+          <button type="submit" class="btn btn-primary">Publicar comida solidaria</button>
+        </div>
+      </form>
+      <div id="publish-feedback" class="feedback" hidden></div>
+    </section>
+
+    <section id="tab-redeem" class="panel">
+      <h2>Validar y canjear folio en restaurante</h2>
+      <form id="redeem-search-form" class="card inline-form">
+        <input type="text" id="folio-input" placeholder="Ingresa el folio (ej. MS-A1B2C3D4)" required />
+        <button type="submit" class="btn btn-primary">Buscar folio</button>
+      </form>
+      <div id="redeem-result" class="card" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="voucher-modal" class="modal">
+    <div class="modal-content">
+      <h3>¡Gracias por tu donación!</h3>
+      <p>Comparte este folio o código QR con quien lo necesite para canjearlo en el restaurante.</p>
+      <div id="modal-voucher-body" class="voucher-box"></div>
+      <button id="btn-close-modal" class="btn btn-primary">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
