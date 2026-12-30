@@ -1,0 +1,18 @@
+{
+  "project": "mesa-solidaria",
+  "version": "1.0.0",
+  "stages": {
+    "stage-1": "COMPLETED",
+    "stage-2": "COMPLETED",
+    "stage-3": "COMPLETED",
+    "stage-4": "COMPLETED",
+    "stage-5": "COMPLETED"
+  },
+  "agents": {
+    "DD": "ACTIVE",
+    "ADS-Core": "COMPLETED",
+    "AS-Security": "COMPLETED",
+    "AA-Auditor": "COMPLETED"
+  },
+  "fsGuardian": "CONFORME"
+}

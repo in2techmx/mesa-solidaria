@@ -1,0 +1,18 @@
+{
+  "name": "mesa-solidaria",
+  "version": "1.0.0",
+  "description": "Portal de comidas solidarias: restaurantes publican comidas a precio subsidiado, donantes las pagan y beneficiarios las canjean mediante QR/folio anonimo.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "qrcode": "^1.5.4",
+    "stripe": "^17.5.0"
+  }
+}
